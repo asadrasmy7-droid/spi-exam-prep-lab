@@ -1,0 +1,32 @@
+(()=>{const $=id=>document.getElementById(id);
+const oh=window.home;
+const find=(hm,re)=>[...hm.children].find(e=>e.classList.contains('sec-lbl')&&re.test(e.textContent.trim()));
+const nxt=l=>l?l.nextElementSibling:null;
+window.home=function(){
+  oh.apply(this,arguments);
+  const hm=$('hm');if(!hm)return;
+  const lT=find(hm,/^Timed Mock/i),lF=find(hm,/^Formula sheet/i),lI=find(hm,/^Semi-interactive/i),lS=find(hm,/^Study by Topic/i);
+  if(!lT||!lS)return;
+  const gT=nxt(lT),gF=nxt(lF),gI=nxt(lI),gS=nxt(lS);
+  const labReset=()=>{const d=document.createElement('div');d.style.cssText='text-align:right;margin-top:8px';
+    const b=document.createElement('button');b.type='button';b.textContent='Reset physics lab progress';
+    b.style.cssText='background:none;border:0;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:14px;padding:2px 0';
+    b.onclick=e=>{e.stopPropagation();if(!confirm('Reset all Physics Lab progress?\n\nThis clears your Interactive Qs and Formula sheet answers. Topic practice and mock exams are not affected.'))return;
+      if(window.resetSemiAll)window.resetSemiAll();if(window.resetFormulaAll)window.resetFormulaAll();const y=window.scrollY;window.home();window.scrollTo(0,y)};
+    d.appendChild(b);return d};
+  const part=(l,nodes)=>{const s=document.createElement('section');s.className='part';s.appendChild(l);nodes.forEach(n=>n&&s.appendChild(n));return s};
+  // Physics Lab partition: sandbox + interactive questions + formula sheet
+  const ll=document.createElement('div');ll.className='sec-lbl';ll.textContent='Physics Lab';
+  const lg=document.createElement('div');lg.className='hm';
+  const sb=document.createElement('button');sb.className='tc';sb.type='button';
+  sb.style.cssText='border-left:4px solid var(--acc);grid-column:1 / -1';
+  sb.innerHTML='<div><h2><span class="nm">&#128300;</span>Interactive SPI Physics &amp; Doppler Sandbox</h2><small>Pulse length · axial resolution · depth timing · Doppler Nyquist &amp; baseline, live</small></div>';
+  sb.addEventListener('click',e=>{e.stopPropagation();const b=$('lb-open');if(b)b.click()});
+  lg.appendChild(sb);
+  [gI,gF].forEach(g=>{if(g)[...g.children].forEach(c=>lg.appendChild(c))});
+  const intro=hm.querySelector(':scope>p.sub');
+  hm.replaceChildren(...[intro,part(lT,[gT]),part(ll,[lg,labReset()]),part(lS,[gS])].filter(Boolean));
+};
+$('bk').onclick=window.home;
+window.home();
+})();

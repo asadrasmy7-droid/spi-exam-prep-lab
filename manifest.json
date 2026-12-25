@@ -1,0 +1,17 @@
+{
+  "name": "SPI Exam Preparation Lab",
+  "short_name": "SPI Lab",
+  "description": "Interactive Sonography Principles & Instrumentation (SPI) exam prep website with 1,800+ questions, 2-hour weighted mock exams, Doppler sandbox, visual widget questions, and formula sheet.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F2F7FB",
+  "theme_color": "#0284C7",
+  "icons": [
+    {
+      "src": "images/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

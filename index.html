@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F2F7FB">
+  <meta name="description" content="SPI Exam Preparation Lab: Free interactive Sonography Principles &amp; Instrumentation (SPI) study website with 1,800+ practice questions, 110-question 2-hour weighted mock exams, Doppler physics sandbox, interactive visual questions, and formula sheet.">
+  <meta property="og:title" content="SPI Exam Preparation Lab">
+  <meta property="og:description" content="Practice 1,800+ SPI ultrasound physics questions, weighted 2-hour mock exams, live Doppler sandbox, and interactive diagrams.">
+  <meta property="og:type" content="website">
+  <title>SPI Exam Preparation Lab — Ultrasound Physics &amp; Mock Exams</title>
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <button class="brand" id="brand-home" type="button" aria-label="Go to SPI Exam Preparation Lab home">
+        <img class="brand-icon" src="images/icon.svg" alt="" width="34" height="34">
+        <span class="brand-text">
+          <span class="brand-title">SPI Exam Prep Lab</span>
+          <span class="brand-sub">Ultrasound Physics &amp; Instrumentation</span>
+        </span>
+      </button>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <button class="nav-link active" id="nav-home" type="button">Home</button>
+        <button class="nav-link" id="nav-mocks" type="button">Mock Exams</button>
+        <button class="nav-link" id="nav-sandbox" type="button">Sandbox</button>
+        <button class="nav-link" id="nav-interactive" type="button">Visual Qs</button>
+        <button class="nav-link" id="nav-formulas" type="button">Formulas</button>
+      </nav>
+
+      <div class="hdr-actions">
+        <button class="icon-btn" id="search-open" type="button" aria-label="Search questions" title="Search all questions (/)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-lbl">Search</span>
+          <kbd class="kbd-hint">/</kbd>
+        </button>
+        <button class="icon-btn" id="th" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="top-row">
+      <div>
+        <h1>SPI EXAM PREPARATION LAB</h1>
+        <p class="sub">Tap an answer to see right or wrong and the explanation.</p>
+      </div>
+    </div>
+
+    <div id="hm"></div>
+
+    <div id="qz" style="display:none">
+      <button class="chip" id="bk" style="margin-bottom:12px">‹ All topics</button>
+      <div class="bar">
+        <select id="tp" aria-label="Topic"></select>
+        <button class="chip" id="fw" aria-pressed="false">Wrong only</button>
+        <button class="chip" id="ft" aria-pressed="false">Unanswered</button>
+        <button class="chip" id="rt" title="Clear your answers for the selected topic only">Reset topic</button>
+      </div>
+      <div class="score" id="sc"></div>
+      <div class="prog" id="pg"></div>
+      <div class="card" id="cd"></div>
+    </div>
+
+    <div id="mk" style="display:none">
+      <button class="chip" id="mk-bk" style="margin-bottom:12px">‹ Back to home</button>
+      <div id="mk-setup"></div>
+      <div id="mk-run" style="display:none">
+        <div class="timer-bar" id="tm-bar">
+          <div class="timer-readout" id="tm-disp"><span class="timer-dot"></span><span id="tm-txt">02:00:00</span></div>
+          <div class="timer-ctrls">
+            <button class="chip sm" id="tm-tog" aria-pressed="false">Pause</button>
+            <button class="chip sm" id="tm-rst" title="Reset 2-hour clock">Reset 2h</button>
+            <button class="chip sm" id="tm-hid" aria-pressed="false" title="Hide/show timer">Hide clock</button>
+            <button class="btn p" id="mk-sub" style="min-height:34px;padding:6px 14px;font-size:14px">Submit mock</button>
+          </div>
+        </div>
+        <div class="score" id="mk-sc"></div>
+        <div class="prog" id="mk-pg"></div>
+        <div class="card" id="mk-cd"></div>
+        <div class="palette" id="mk-pal"></div>
+      </div>
+      <div id="mk-sum" style="display:none"></div>
+    </div>
+
+    <div id="lb" style="display:none">
+      <button class="chip" id="lb-bk" style="margin-bottom:12px">‹ Back to home</button>
+      <div class="lab-panel">
+        <div style="margin-bottom:12px">
+          <h2 style="margin:0 0 4px;font:700 22px/1.25 var(--font-serif)">Interactive SPI Physics &amp; Doppler Sandbox</h2>
+          <p class="sub">Adjust controls to inspect wavelength, SPL, axial resolution, Nyquist limit, aliasing, and depth gain in real time.</p>
+        </div>
+        <div class="preset-row" id="lb-presets">
+          <button class="chip sm" data-preset="default">Standard Soft Tissue</button>
+          <button class="chip sm" data-preset="shallow-high">High-Freq Shallow</button>
+          <button class="chip sm" data-preset="deep-alias">Deep PW Aliasing</button>
+          <button class="chip sm" data-preset="low-base">Low Baseline (Pos Flow)</button>
+        </div>
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <div class="ctrl-box">
+              <div class="ctrl-hdr"><span>Transmit Frequency (f₀)</span><span class="ctrl-val" id="v-freq">5.0 MHz</span></div>
+              <input type="range" id="c-freq" min="2.0" max="12.0" step="0.5" value="5.0">
+              <div class="ctrl-hint">Higher frequency shortens wavelength &amp; SPL (better axial resolution) but increases attenuation.</div>
+            </div>
+            <div class="ctrl-box">
+              <div class="ctrl-hdr"><span>Cycles per Pulse (n)</span><span class="ctrl-val" id="v-cyc">3 cycles</span></div>
+              <input type="range" id="c-cyc" min="1" max="8" step="1" value="3">
+              <div class="ctrl-hint">SPL = n × λ; Axial Resolution = SPL / 2 (lower value = finer resolution).</div>
+            </div>
+            <div class="ctrl-box">
+              <div class="ctrl-hdr"><span>Imaging / Sample Depth (d)</span><span class="ctrl-val" id="v-dep">10 cm</span></div>
+              <input type="range" id="c-dep" min="3" max="24" step="1" value="10">
+              <div class="ctrl-hint">Greater depth increases round-trip time (13 μs/cm in soft tissue) and lowers max PRF.</div>
+            </div>
+            <div class="ctrl-box">
+              <div class="ctrl-hdr"><span>PW Doppler PRF</span><span class="ctrl-val" id="v-prf">6.0 kHz</span></div>
+              <input type="range" id="c-prf" min="1.0" max="15.0" step="0.5" value="6.0">
+              <div class="ctrl-hint">Nyquist limit = PRF / 2. Exceeding Nyquist causes spectral/color wrap-around (aliasing).</div>
+            </div>
+            <div class="ctrl-box">
+              <div class="ctrl-hdr"><span>Spectral Baseline Shift</span><span class="ctrl-val" id="v-base">0% (Center)</span></div>
+              <input type="range" id="c-base" min="-70" max="70" step="10" value="0">
+              <div class="ctrl-hint">Lower baseline expands positive velocity room; raise baseline for negative flow.</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="lab-readouts">
+              <div class="ro-card">
+                <span class="ro-lbl">Period &amp; Wavelength (c = 1.54 mm/μs)</span>
+                <span class="ro-num" id="r-wl">0.31 mm</span>
+                <span class="ro-sub" id="r-per">Period: 0.20 μs</span>
+              </div>
+              <div class="ro-card">
+                <span class="ro-lbl">SPL &amp; Axial Resolution</span>
+                <span class="ro-num" id="r-ar">0.46 mm</span>
+                <span class="ro-sub" id="r-spl">SPL: 0.92 mm</span>
+              </div>
+              <div class="ro-card">
+                <span class="ro-lbl">Nyquist Limit &amp; Max Shift</span>
+                <span class="ro-num" id="r-nyq">3.00 kHz</span>
+                <span class="ro-sub" id="r-maxv">Max v (θ=0°): ~46.2 cm/s</span>
+              </div>
+              <div class="ro-card">
+                <span class="ro-lbl">Go-Return Time &amp; Attenuation</span>
+                <span class="ro-num" id="r-att">25.0 dB</span>
+                <span class="ro-sub" id="r-grt">Go-return: 130 μs (0.5 dB/cm/MHz)</span>
+              </div>
+            </div>
+
+            <div class="viz-box">
+              <div class="ctrl-hdr" style="margin-bottom:6px">
+                <span>Live Pulse &amp; Spectral Nyquist Preview</span>
+                <span class="ctrl-val" id="r-alias-tag">No Aliasing</span>
+              </div>
+              <svg class="viz-svg" id="lb-svg" viewBox="0 0 420 148" role="img" aria-label="Ultrasound pulse and Doppler Nyquist diagram"></svg>
+            </div>
+
+            <div class="lab-note" id="lb-note"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sq" style="display:none">
+      <button class="chip" id="sq-bk" style="margin-bottom:12px">‹ Back to home</button>
+      <div class="lab-panel">
+        <h2 style="margin:0 0 4px;font:700 22px/1.25 var(--font-serif)">Semi-interactive visual questions</h2>
+        <p class="sub" style="margin-bottom:12px">Move the controls, watch the diagram and readouts, then answer. Topics: focus, TGC, overall gain, Doppler baseline shift, PRF / velocity scale limit, shadowing &amp; enhancement, reverberation, mirror image, and speed error.</p>
+        <div class="sq-tabs" id="sq-tabs"></div>
+        <div id="sq-body"></div>
+      </div>
+    </div>
+
+    <div class="foot"><button id="rs" type="button">Reset all progress</button></div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <span>Independent educational study tool. Not affiliated with, endorsed by, or sponsored by ARDMS.</span>
+      <div class="footer-links">
+        <button id="export-progress" type="button">Export progress</button>
+        <button id="import-progress" type="button">Import progress</button>
+        <input id="import-file" type="file" accept="application/json" hidden>
+        <button id="footer-reset" class="danger" type="button">Reset all progress</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal -->
+  <div class="modal-backdrop" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--mute);flex:0 0 auto"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search-input" type="search" placeholder="Search 1,800+ questions, answers, or explanations (e.g. Nyquist, Snell, TGC, PZT)…" autocomplete="off" aria-label="Search questions">
+        <button class="chip sm" id="search-close" type="button">Esc</button>
+      </div>
+      <div class="modal-meta">
+        <span id="search-title">Search question bank</span>
+        <span id="search-count">Type at least 2 characters</span>
+      </div>
+      <div class="modal-results" id="search-results">
+        <div class="sr-empty">Try searching for <b>Nyquist</b>, <b>aliasing</b>, <b>axial resolution</b>, <b>impedance</b>, or <b>mirror image</b>.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Zoomed question image">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close zoomed image">&times;</button>
+    <img id="lightbox-img" alt="Zoomed ultrasound figure">
+  </div>
+
+  <button id="fcbtn" type="button" aria-hidden="true">☰ Menu</button>
+
+  <script src="data/questions.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/semi-lab.js"></script>
+  <script src="js/semi-q.js"></script>
+  <script src="js/formula.js"></script>
+  <script src="js/board-parts.js"></script>
+  <script src="js/focus.js"></script>
+  <script src="js/website.js"></script>
+</body>
+</html>
